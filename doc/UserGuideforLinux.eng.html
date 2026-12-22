@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HwsCapturePro Linux Installation Guide</title>
+<style>
+body{font:16px/1.7 system-ui,sans-serif;color:#192d42;max-width:48rem;margin:2rem auto;padding:0 1.2rem}
+h1,h2{line-height:1.3}h1{font-size:1.8rem}h2{font-size:1.25rem;margin-top:2rem}
+pre,code{font:0.92em/1.65 monospace;background:#eff4f8}pre{padding:1rem;overflow:auto}li{margin:.4rem 0}
+</style></head><body>
+<h1>HwsCapturePro Linux Installation Guide</h1>
+<h2>Installation</h2>
+<p>Close OBS and any other applications that use the capture card. Extract the complete driver package or download the repository. Open a terminal in the directory containing <code>setup.sh</code>.</p>
+<pre><code>find . -type f -name &#x27;*.sh&#x27; -exec chmod +x {} \;
+sudo bash setup.sh</code></pre>
+<ol>
+<li>Choose <strong>1 Install driver</strong>.</li>
+<li>Select <code>1</code> for DKMS, <code>2</code> for a standard installation, or <code>3</code> for Kylin compatibility mode.</li>
+<li>Press Enter for <strong>variable frame rate</strong> to follow the input signal. Select <code>2</code> for <strong>fixed frame rate</strong> to use the rate requested by each application.</li>
+<li>Enter <code>y</code> to install missing dependencies from your distribution&#x27;s repositories. Press Enter if you already have the build tools and development files for your running kernel.</li>
+</ol>
+<h2>Using OBS</h2>
+<ol>
+<li>Add a Video Capture Device source and select <strong>UHD Video</strong>.</li>
+<li>Add an Audio Input Capture source. Select <strong>UHD Audio</strong> for HDMI audio or <strong>UHD Line In</strong> for a separate line input on supported models.</li>
+<li>Set the sample rate to <strong>48 kHz</strong>. Check the preview and audio meter, then make a short recording and play it back.</li>
+</ol>
+<p>With multiple cards, run <code>bash test.sh list</code> and match the video number and PCI address to the audio input.</p>
+<h2>Updates, repairs and removal</h2>
+<p>Close capture applications and run <code>sudo bash setup.sh</code>.</p>
+<ul>
+<li><strong>Update</strong> — Select <code>1</code> in the new package. After a successful build, the installer removes previous <code>hwscapture</code> and <code>hwscapturepro</code> drivers. Reselect your audio source in OBS after upgrading.</li>
+<li><strong>Repair or change frame rate</strong> — Select <code>3</code>, keep the original installation method and choose the frame rate mode. The mode applies to all cards and persists after reboot.</li>
+<li><strong>Uninstall</strong> — Select <code>2</code>. Uninstall before switching installation methods.</li>
+</ul>
+<h2>Installation help</h2>
+<p>If the device is busy, close applications using the card and retry. If the kernel was updated, install its matching development files and select <code>3</code> to repair the driver. If Secure Boot rejects the module signature, contact support for signing instructions.</p>
+</body></html>

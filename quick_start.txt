@@ -1,0 +1,21 @@
+HwsCapturePro for Linux
+
+Close capture applications. Open a terminal in the extracted directory
+containing setup.sh and run the following commands.
+
+    find . -type f -name '*.sh' -exec chmod +x {} \;
+    sudo bash setup.sh
+
+1. Choose 1 to install. Select 1 for DKMS, 2 for standard installation,
+   or 3 for Kylin compatibility mode.
+2. Press Enter for variable frame rate or 2 for fixed frame rate.
+3. Enter y to install missing dependencies if needed.
+4. In OBS, select UHD Video and choose UHD Audio for HDMI or UHD Line In
+   for a separate line input, if available. Set the sample rate to 48 kHz.
+   Check the preview and play back a short recording.
+
+To upgrade, run the installer from the new package and select 1.
+Reselect your audio input in OBS after upgrading.
+Use 3 in the main menu to repair or change frame rate and 2 to uninstall.
+
+See doc/UserGuideforLinux.eng.html for the full installation guide.

@@ -1,0 +1,6 @@
+# Managed by HwsCapturePro installer. Never rewrite ID_PATH or device nodes.
+ACTION!="add|change", GOTO="HwsCapturePro_end"
+DRIVERS=="HwsCapturePro", SUBSYSTEM=="sound", KERNEL=="card[0-9]*", ATTR{id}=="HWSA[1-8]*", ENV{ID_ID}="HwsCapturePro-$attr{id}", ENV{PULSE_NAME}="HwsCapturePro_$attr{id}", ENV{ID_MODEL_FROM_DATABASE}="UHD HDMI $attr{id}", ENV{SOUND_FORM_FACTOR}=""
+DRIVERS=="HwsCapturePro", SUBSYSTEM=="sound", KERNEL=="card[0-9]*", ATTR{id}=="HWSL[1-8]*", ENV{ID_ID}="HwsCapturePro-$attr{id}", ENV{PULSE_NAME}="HwsCapturePro_$attr{id}", ENV{ID_MODEL_FROM_DATABASE}="UHD Line In $attr{id}", ENV{SOUND_FORM_FACTOR}=""
+DRIVERS=="HwsCapturePro", SUBSYSTEM=="video4linux", KERNEL=="video[0-9]*", ATTR{name}=="UHD Video *", ENV{ID_ID}="HwsCapturePro-$attr{name}", ENV{ID_V4L_PRODUCT}="$attr{name}", ENV{ID_MODEL_FROM_DATABASE}="$attr{name}"
+LABEL="HwsCapturePro_end"
